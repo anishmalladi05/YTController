@@ -23,7 +23,7 @@ media_codes = (
     ConsumerControlCode.VOLUME_INCREMENT,
     ConsumerControlCode.VOLUME_DECREMENT,
     ConsumerControlCode.SCAN_NEXT_TRACK,
-]
+)
 
 buttons = []
 for pin in button_pins:
@@ -45,7 +45,7 @@ while True:
     # Check buttons when connected
     while ble.connected:
         for i, btn in enumerate(buttons):
-            if not btn.value:  Pressed (LOW with pull-up)
+            if not btn.value:  # Pressed (LOW with pull-up)
                 cc.send(media_codes[i])
                 time.sleep(0.3)  # Debounce delay
         time.sleep(0.05)
